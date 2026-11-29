@@ -1,0 +1,13 @@
+--- a/main/streams/cast.c
++++ b/main/streams/cast.c
+@@ -102,8 +102,8 @@
+ 	return php_stream_write(((php_stream *)cookie), (char *)buffer, size);
+ }
+ 
+-# ifdef COOKIE_SEEKER_USES_OFF64_T
+-static int stream_cookie_seeker(void *cookie, off64_t *position, int whence)
++# if defined(COOKIE_SEEKER_USES_OFF64_T) || (defined(__linux__) && !defined(__GLIBC__))
++static int stream_cookie_seeker(void *cookie, off_t *position, int whence)
+ {
+ 
+ 	*position = php_stream_seek((php_stream *)cookie, (zend_off_t)*position, whence);
