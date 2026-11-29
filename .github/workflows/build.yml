@@ -59,6 +59,6 @@ jobs:
           build-contexts: patches=${{ github.workspace }}/patches
           platforms: linux/amd64
           push: true
-          tags: ${{ steps.image.outputs.name }}:${{ matrix.tag }}
+          tags: php:${{ matrix.tag }}
           cache-from: type=gha,scope=${{ matrix.tag }}
           cache-to: type=gha,mode=max,scope=${{ matrix.tag }}
